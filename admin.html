@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aula de Inspección Educativa · Administración</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+:root{--bg:#f5f3ee;--surface:#fff;--surface2:#f1eee7;--ink:#1f2a26;--muted:#5b6660;--line:#e1dcd1;--teal:#1f6b46;--tsoft:#e5efe8;--hero1:#163a2e;--hero2:#24603f;--err:#a3271f;--errsoft:#fbeceb;--amber:#9c5f1a;--ambsoft:#f6ebdb;--field:#fbfaf7;--onbtn:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111613;--surface:#18201b;--surface2:#1f2923;--ink:#e5ebe7;--muted:#a2b0a7;--line:#2c3831;--teal:#5fb184;--tsoft:#1c3227;--hero1:#12291f;--hero2:#1c4a33;--err:#f2a39c;--errsoft:#3b1d1b;--amber:#e0a35a;--ambsoft:#3a2a15;--field:#141b17;--onbtn:#0d1a13;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding-block:calc(16px + env(safe-area-inset-top,0px)) 18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in,main{max-width:760px;margin:0 auto}
+.in{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between}
+.k{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#e9d9b4;font-weight:600}
+h1{font:700 24px/1.15 "Source Serif 4",Georgia,serif;margin:4px 0 0}
+.hb{display:flex;gap:8px}
+.hb button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 12px;font-size:14px}
+main{padding-block:18px calc(48px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+h2{font:700 19px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 12px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.grid{display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+label small{font-weight:400;color:var(--muted)}
+input{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:9px;padding:11px 12px;width:100%;min-width:0}
+input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+button{font:600 15px "Source Sans 3",sans-serif;background:var(--teal);color:var(--onbtn);border:0;border-radius:9px;padding:11px 14px;cursor:pointer}
+button.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+button.warn{background:var(--errsoft);color:var(--err)}
+button.big{width:100%;padding:13px;font-size:16px}
+button:disabled{opacity:.55;cursor:default}
+.note{font-size:14px;color:var(--muted);margin:0}
+.msg{font-size:15px;padding:12px;border-radius:9px}
+.ok{background:var(--tsoft)} .bad{background:var(--errsoft);color:var(--err)} .amb{background:var(--ambsoft)}
+.cred{white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--surface2);border:1px dashed var(--line);border-radius:8px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.list{display:grid;gap:0}
+.st{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.st:last-child{border-bottom:0}
+.st .who{min-width:0}
+.st .who b{display:block;overflow-wrap:anywhere}
+.st .who span{font-size:14px;color:var(--muted)}
+.st .act{display:flex;gap:6px}
+.st .act button{padding:7px 10px;font-size:13px}
+.pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;font-weight:600}
+.pill.on{background:var(--tsoft);color:var(--teal)} .pill.off{background:var(--ambsoft);color:var(--amber)}
+ol{margin:6px 0 0;padding-left:20px;font-size:15px} ol li{margin:4px 0}
+a{color:var(--teal);font-weight:600}
+details summary{cursor:pointer;font-weight:600}
+</style></head>
+<body>
+<header><div class="in"><div><div class="k">Aula de Inspección Educativa</div><h1>Panel de administración</h1></div>
+<div class="hb"><button id="goAula">Ir al Aula</button><button id="out">Salir</button></div></div></header>
+<main>
+<div id="top"></div>
+
+<section id="sNew">
+ <h2>Dar de alta a un alumno</h2>
+ <div class="grid">
+  <label>Nombre y apellidos<input id="nn" autocomplete="off" placeholder="Ana García Pérez"></label>
+  <label>Usuario <small>se propone solo; puedes cambiarlo</small><input id="nu" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ana.garcia"></label>
+  <button class="big" id="add">Dar de alta</button>
+  <div id="mNew"></div>
+ </div>
+</section>
+
+<section>
+ <h2>Alumnos con acceso <span class="note" id="count"></span></h2>
+ <div class="list" id="list"></div>
+ <p class="note" id="empty" hidden>Todavía no hay alumnos.</p>
+ <div id="mList"></div>
+</section>
+
+<section id="sGh">
+ <h2>Publicación automática en GitHub <span class="pill" id="ghState"></span></h2>
+ <div id="ghOn" hidden><p class="note">Las altas, bajas y cambios de contraseña se publican solos y funcionan en uno o dos minutos. Repositorio: <b id="ghRepo"></b>.</p>
+  <div class="row" style="margin-top:10px"><button class="ghost" id="ghEdit">Cambiar token</button></div></div>
+ <div id="ghForm" class="grid">
+  <p class="note">Hazlo una sola vez. Después todo se publica con un toque.</p>
+  <ol>
+   <li>Abre <a id="tokLink" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → nuevo token</a> (inicia sesión si te lo pide).</li>
+   <li>Nombre: <b>Aula</b>. Expiración: la que prefieras (por ejemplo, 1 año).</li>
+   <li>En <b>Repository access</b> elige <b>Only select repositories</b> y marca el repositorio del Aula.</li>
+   <li>En <b>Permissions → Repository permissions → Contents</b> elige <b>Read and write</b>.</li>
+   <li>Pulsa <b>Generate token</b>, cópialo y pégalo aquí.</li>
+  </ol>
+  <div class="row"><label style="flex:1 1 160px">Usuario de GitHub<input id="gho" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+  <label style="flex:1 1 160px">Repositorio<input id="ghr" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="aula-inspeccion"></label></div>
+  <label>Token<input id="ght" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+  <button id="ghSave">Comprobar y guardar</button>
+  <div id="mGh"></div>
+ </div>
+ <div id="manual" hidden style="margin-top:14px"><p class="note">Hay cambios sin publicar. Mientras no configures la publicación automática, descarga el archivo y súbelo al repositorio sustituyendo el anterior.</p>
+  <div class="row" style="margin-top:8px"><button class="ghost" id="dl">Descargar users.json</button></div></div>
+</section>
+
+<section>
+ <details><summary>Cambiar mi contraseña de administrador</summary>
+  <div class="grid" style="margin-top:12px">
+   <label>Nueva contraseña <small>mínimo 10 caracteres</small><input id="np1" type="password" autocomplete="new-password"></label>
+   <label>Repítela<input id="np2" type="password" autocomplete="new-password"></label>
+   <button id="chPw">Cambiar contraseña</button><div id="mPw"></div>
+  </div>
+ </details>
+</section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(), dec=new TextDecoder();
+const b64d=s=>Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0));
+const b64e=u=>{let s='';u=new Uint8Array(u);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const ITER=600000;
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function sha(s){return b64e(await crypto.subtle.digest('SHA-256',enc.encode(s)))}
+async function gEnc(key,pt){const iv=rnd(12);const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,pt));const o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);return b64e(o)}
+async function gDec(key,b){const u=b64d(b);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12)))}
+async function kekBits(pass,salt,iter){const base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},base,256))}
+const aesKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+function show(id,cls,html){$(id).innerHTML=html?`<div class="msg ${cls}">${html}</div>`:''}
+function genPass(){const A='abcdefghijkmnpqrstuvwxyz23456789';const r=rnd(12);let s='';for(let i=0;i<12;i++){s+=A[r[i]%A.length];if(i===3||i===7)s+='-'}return s}
+const siteURL=()=>location.href.replace(/[?#].*$/,'').replace(/admin\.html$/,'');
+function slug(name){const w=name.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(x=>x&&!['de','del','la','las','los','y'].includes(x));return w.length?(w[0]+(w[1]?'.'+w[1]:'')).slice(0,40):''}
+
+const KB=ss.get('aula.k'), AKB=ss.get('aula.ak'), AH=ss.get('aula.ah');
+if(!KB||!AKB||!AH){ location.replace('./'); return; }
+let KRAW=b64d(KB), K, AK, U, SHA=null, CFG=null, META={}, dirty=false;
+
+$('out').onclick=()=>{ if(dirty && !confirmLeave()) return; try{sessionStorage.clear()}catch(e){} location.replace('./'); };
+$('goAula').onclick=()=>{ if(dirty && !confirmLeave()) return; location.href='./#aula'; };
+function confirmLeave(){ show('top','amb','Tienes cambios sin publicar: descárgalos en «Publicación automática» o configura GitHub antes de salir.'); dirty=false; return false; }
+
+const API=()=>`https://api.github.com/repos/${encodeURIComponent(CFG.o)}/${encodeURIComponent(CFG.r)}/contents/users.json`;
+const HDR=()=>({'Authorization':'Bearer '+CFG.t,'Accept':'application/vnd.github+json'});
+async function apiGet(){ const r=await fetch(API()+'?t='+Date.now(),{headers:HDR(),cache:'no-store'}); if(!r.ok) throw new Error('GitHub '+r.status); const j=await r.json(); SHA=j.sha; return JSON.parse(dec.decode(b64d(j.content.replace(/\n/g,'')))); }
+async function apiPut(obj,msg){ const body={message:msg,content:b64e(enc.encode(JSON.stringify(obj,null,1)+'\n')),sha:SHA}; const r=await fetch(API(),{method:'PUT',headers:HDR(),body:JSON.stringify(body)}); if(!r.ok) throw new Error('GitHub '+r.status+(r.status===409?' (conflicto: vuelve a intentarlo)':r.status===401||r.status===403?' (revisa el token)':'')); SHA=(await r.json()).content.sha; }
+
+async function loadMeta(){ META={}; for(const [h,e] of Object.entries(U.users)){ try{ META[h]=JSON.parse(dec.decode(await gDec(K,e.m))); }catch(x){ META[h]={u:'(ilegible)',n:'',alta:''}; } } }
+async function init(){
+  K=await aesKey(KRAW); AK=await aesKey(b64d(AKB));
+  U=await (await fetch('users.json?t='+Date.now(),{cache:'no-store'})).json();
+  const me=U.admins&&U.admins[AH];
+  if(me&&me.t){ try{ CFG=JSON.parse(dec.decode(await gDec(AK,me.t))); }catch(x){ CFG=null; } }
+  if(CFG){ try{ U=await apiGet(); }catch(x){ show('top','amb','No pude leer la lista desde GitHub ('+esc(x.message)+'). Muestro la copia publicada.'); } }
+  await loadMeta(); render(); renderGh();
+}
+function render(){
+  const rows=Object.entries(META).sort((a,b)=>(a[1].n||a[1].u).localeCompare(b[1].n||b[1].u,'es'));
+  $('list').innerHTML=rows.map(([h,m])=>`<div class="st"><div class="who"><b>${esc(m.n||m.u)}</b><span>${esc(m.u)} · alta ${esc(m.alta||'')}</span></div><div class="act"><button class="ghost" data-rp="${h}">Nueva contraseña</button><button class="warn" data-del="${h}">Quitar</button></div></div>`).join('');
+  $('empty').hidden=rows.length>0; $('count').textContent=rows.length?`· ${rows.length}`:'';
+  $('manual').hidden=!(dirty&&!CFG);
+}
+function renderGh(){
+  $('ghState').className='pill '+(CFG?'on':'off'); $('ghState').textContent=CFG?'Activada':'Sin configurar';
+  $('ghOn').hidden=!CFG; $('ghForm').hidden=!!CFG; if(CFG) $('ghRepo').textContent=CFG.o+'/'+CFG.r;
+  if(location.hostname.endsWith('github.io')){ if(!$('gho').value) $('gho').value=location.hostname.split('.')[0]; if(!$('ghr').value) $('ghr').value=location.pathname.split('/')[1]||''; }
+}
+// Aplica un cambio sobre la versión más reciente y publica
+async function commit(mutate,msg){
+  if(CFG){ const fresh=await apiGet(); await mutate(fresh); await apiPut(fresh,msg); U=fresh; await loadMeta(); render(); return true; }
+  await mutate(U); dirty=true; await loadMeta(); render(); return false;
+}
+async function studentEntry(pass,meta){ const salt=rnd(16); const kek=await aesKey(await kekBits(pass,salt,ITER)); return {s:b64e(salt),i:ITER,w:await gEnc(kek,KRAW),m:await gEnc(K,enc.encode(JSON.stringify(meta)))}; }
+const credText=(user,pass)=>`Aula de Inspección Educativa\nDirección: ${siteURL()}\nUsuario: ${user}\nContraseña: ${pass}`;
+function showCred(id,user,pass,head,published){
+  show(id,'ok',`${head}<div class="cred" id="ct_${id}">${esc(credText(user,pass))}</div><div class="row">${navigator.share?`<button id="sh_${id}">Enviar al alumno</button>`:''}<button class="ghost" id="cp_${id}">Copiar</button></div><p class="note" style="margin-top:8px">${published?'Publicado. Podrá entrar en uno o dos minutos.':'Sin publicar todavía: usa «Descargar users.json» más abajo.'} La contraseña no se puede volver a consultar; si se pierde, genera otra.</p>`);
+  if($('sh_'+id)) $('sh_'+id).onclick=()=>navigator.share({title:'Acceso al Aula de Inspección Educativa',text:credText(user,pass)}).catch(()=>{});
+  $('cp_'+id).onclick=async()=>{ try{ await navigator.clipboard.writeText(credText(user,pass)); $('cp_'+id).textContent='Copiado'; }catch(e){ const r=document.createRange(); r.selectNodeContents($('ct_'+id)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); } };
+}
+let userEdited=false;
+$('nn').oninput=()=>{ if(!userEdited) $('nu').value=slug($('nn').value); };
+$('nu').oninput=()=>{ userEdited=$('nu').value.trim()!==''; };
+$('add').onclick=async()=>{
+  const name=$('nn').value.trim(); let user=$('nu').value.trim().toLowerCase();
+  if(!name) return show('mNew','bad','Escribe el nombre del alumno.');
+  if(!/^[a-z0-9._-]{3,40}$/.test(user)) return show('mNew','bad','El usuario debe tener entre 3 y 40 caracteres: minúsculas sin tildes, números, punto o guion.');
+  const btn=$('add'); btn.disabled=true; btn.textContent='Dando de alta…'; show('mNew');
+  try{
+    const pass=genPass(); let finalUser=user;
+    const pub=await commit(async O=>{ let u=user,n=2; while(O.users[await sha(O.pepper+'|'+u)]||(O.admins&&O.admins[await sha(O.pepper+'|'+u)])){ u=user+n; n++; } finalUser=u;
+      O.users[await sha(O.pepper+'|'+u)]=await studentEntry(pass,{u,n:name,alta:new Date().toISOString().slice(0,10)}); },'Alta de alumno');
+    showCred('mNew',finalUser,pass,`Alta de <b>${esc(name)}</b>${finalUser!==user?` (el usuario ${esc(user)} ya existía; se ha usado <b>${esc(finalUser)}</b>)`:''}.`,pub);
+    $('nn').value=''; $('nu').value=''; userEdited=false;
+  }catch(x){ show('mNew','bad','No se pudo dar de alta: '+esc(x.message)); }
+  finally{ btn.disabled=false; btn.textContent='Dar de alta'; }
+};
+$('list').onclick=async ev=>{
+  const d=ev.target.closest('[data-del]'), r=ev.target.closest('[data-rp]');
+  if(d){ const h=d.dataset.del, m=META[h];
+    if(d.dataset.sure!=='1'){ d.dataset.sure='1'; d.textContent='¿Seguro?'; setTimeout(()=>{ if(d.isConnected){ d.dataset.sure=''; d.textContent='Quitar'; } },4000); return; }
+    d.disabled=true;
+    try{ const pub=await commit(async O=>{ delete O.users[h]; },'Baja de alumno'); show('mList','amb',`Acceso retirado a <b>${esc(m.n||m.u)}</b>.${pub?' Publicado.':' Falta publicar.'}`); }
+    catch(x){ d.disabled=false; show('mList','bad','No se pudo quitar: '+esc(x.message)); } }
+  if(r){ const h=r.dataset.rp, m=META[h], pass=genPass(); r.disabled=true;
+    try{ const pub=await commit(async O=>{ if(!O.users[h]) throw new Error('el alumno ya no está en la lista'); O.users[h]=await studentEntry(pass,m); },'Nueva contraseña');
+      showCred('mList',m.u,pass,`Nueva contraseña para <b>${esc(m.n||m.u)}</b>.`,pub); }
+    catch(x){ show('mList','bad','No se pudo cambiar: '+esc(x.message)); }
+    finally{ r.disabled=false; } }
+};
+$('ghEdit').onclick=()=>{ $('ghForm').hidden=false; $('ghOn').hidden=true; if(CFG){ $('gho').value=CFG.o; $('ghr').value=CFG.r; } };
+$('ghSave').onclick=async()=>{
+  const o=$('gho').value.trim(), r=$('ghr').value.trim(), t=$('ght').value.trim();
+  if(!o||!r||!t) return show('mGh','bad','Rellena usuario, repositorio y token.');
+  const btn=$('ghSave'); btn.disabled=true; show('mGh','amb','Comprobando con GitHub…');
+  try{
+    const rr=await fetch(`https://api.github.com/repos/${encodeURIComponent(o)}/${encodeURIComponent(r)}`,{headers:{'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json'}});
+    if(rr.status===404) throw new Error('no encuentro ese repositorio con ese token (¿lo marcaste en «Only select repositories»?)');
+    if(!rr.ok) throw new Error('GitHub respondió '+rr.status+' (revisa el token)');
+    const info=await rr.json(); if(info.permissions && !info.permissions.push) throw new Error('el token no tiene permiso de escritura (Contents: Read and write)');
+    const prev=CFG; CFG={o,r,t};
+    try{ const local=dirty?JSON.parse(JSON.stringify(U)):null;
+      await commit(async O=>{ if(local){ O.users=local.users; } O.admins[AH].t=await gEnc(AK,enc.encode(JSON.stringify(CFG))); },'Configurar publicación');
+      dirty=false; }
+    catch(x){ CFG=prev; throw x; }
+    $('ght').value=''; renderGh(); render(); show('mGh'); show('top','ok','Publicación automática activada. A partir de ahora cada cambio se publica solo.');
+  }catch(x){ show('mGh','bad','No se pudo activar: '+esc(x.message)); }
+  finally{ btn.disabled=false; }
+};
+$('dl').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(U,null,1)+'\n'],{type:'application/json'})); a.download='users.json'; document.body.appendChild(a); a.click(); a.remove(); dirty=false; render(); show('top','ok','Descargado. Súbelo al repositorio sustituyendo el users.json anterior.'); };
+$('chPw').onclick=async()=>{
+  const p1=$('np1').value, p2=$('np2').value;
+  if(p1.length<10) return show('mPw','bad','Mínimo 10 caracteres.'); if(p1!==p2) return show('mPw','bad','Las dos contraseñas no coinciden.');
+  const btn=$('chPw'); btn.disabled=true; show('mPw','amb','Cambiando…');
+  try{
+    const salt=rnd(16); const bits=await kekBits(p1,salt,ITER); const nk=await aesKey(bits);
+    const pub=await commit(async O=>{ const me=O.admins[AH]; me.s=b64e(salt); me.i=ITER; me.w=await gEnc(nk,KRAW); if(CFG) me.t=await gEnc(nk,enc.encode(JSON.stringify(CFG))); else delete me.t; },'Cambio de contraseña de administración');
+    AK=nk; ss.set('aula.ak',b64e(bits)); $('np1').value=''; $('np2').value='';
+    show('mPw','ok',pub?'Contraseña cambiada y publicada.':'Contraseña cambiada. Descarga y sube el users.json para que surta efecto.');
+  }catch(x){ show('mPw','bad','No se pudo cambiar: '+esc(x.message)); }
+  finally{ btn.disabled=false; }
+};
+window.addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+init().catch(x=>show('top','bad','No se pudo cargar el panel: '+esc(x.message)));
+})();
+</script>
+</body></html>

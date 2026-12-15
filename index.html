@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aula de Inspección Educativa · Acceso</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+:root{--bg:#f5f3ee;--surface:#fff;--surface2:#f1eee7;--ink:#1f2a26;--muted:#5b6660;--line:#e1dcd1;--teal:#1f6b46;--hero1:#163a2e;--hero2:#24603f;--err:#a3271f;--errsoft:#fbeceb;--field:#fbfaf7;--onbtn:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111613;--surface:#18201b;--surface2:#1f2923;--ink:#e5ebe7;--muted:#a2b0a7;--line:#2c3831;--teal:#5fb184;--hero1:#12291f;--hero2:#1c4a33;--err:#f2a39c;--errsoft:#3b1d1b;--field:#141b17;--onbtn:#0d1a13;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 28px rgba(23,57,46,.10)}
+.head{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:26px 26px 22px}
+.k{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#e9d9b4;font-weight:600}
+h1{font:700 26px/1.15 "Source Serif 4",Georgia,serif;margin:6px 0 0;text-wrap:balance}
+.body{padding:24px 26px 26px;display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+input{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:9px;padding:11px 12px;width:100%}
+input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+button{font:600 16px "Source Sans 3",sans-serif;background:var(--teal);color:var(--onbtn);border:0;border-radius:9px;padding:12px;cursor:pointer}
+button.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.6;cursor:progress}
+.msg{font-size:14px;padding:10px 12px;border-radius:8px;background:var(--errsoft);color:var(--err)}
+.foot{font-size:13px;color:var(--muted);margin:0}
+.pw{position:relative}.pw input{padding-right:72px}
+.pw .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;color:var(--muted);font-size:13px;padding:6px 8px}
+.hello{margin:0;font-size:15px;color:var(--muted)}
+</style></head>
+<body>
+<main class="card">
+ <div class="head"><div class="k">Oposición · Inspección de Educación</div><h1>Aula de Inspección Educativa</h1></div>
+ <form class="body" id="f" autocomplete="on">
+  <label>Usuario<input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+  <label>Contraseña<span class="pw"><input id="p" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" required><button type="button" class="eye" id="eye">Ver</button></span></label>
+  <div class="msg" id="msg" hidden></div>
+  <button id="go">Entrar</button>
+  <p class="foot">Acceso solo para alumnado autorizado. Si has olvidado tu contraseña o quieres cambiarla, pídeselo al administrador.</p>
+ </form>
+ <div class="body" id="choose" hidden>
+  <p class="hello" id="hello">Has entrado como administrador.</p>
+  <button id="toApp">Entrar al Aula</button>
+  <button class="ghost" id="toAdmin">Panel de administración</button>
+ </div>
+</main>
+<script>
+(()=>{
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64e=u=>{let s='';u=new Uint8Array(u);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const enc=new TextEncoder();
+async function sha(s){return b64e(await crypto.subtle.digest('SHA-256',enc.encode(s)))}
+async function gcmDec(key,buf){buf=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12))}
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const $=id=>document.getElementById(id);
+function err(t){const m=$('msg');m.textContent=t;m.hidden=false}
+$('eye').onclick=()=>{const p=$('p');p.type=p.type==='password'?'text':'password';$('eye').textContent=p.type==='password'?'Ver':'Ocultar'};
+async function openApp(rawB64){
+  window.__AK=rawB64;
+  const key=await crypto.subtle.importKey('raw',b64d(rawB64),'AES-GCM',false,['decrypt']);
+  const r=await fetch('app.enc',{cache:'no-cache'}); if(!r.ok) throw new Error('app');
+  const html=new TextDecoder().decode(await gcmDec(key,await r.arrayBuffer()));
+  document.open(); document.write(html); document.close();
+}
+$('toApp').onclick=()=>{ $('toApp').disabled=true; $('toApp').textContent='Abriendo el Aula…'; openApp(ss.get('aula.k')).catch(()=>{ $('toApp').disabled=false; $('toApp').textContent='Entrar al Aula'; }); };
+$('toAdmin').onclick=()=>{ location.href='admin.html'; };
+$('f').onsubmit=async ev=>{
+  ev.preventDefault(); $('msg').hidden=true; const btn=$('go'); btn.disabled=true; btn.textContent='Comprobando…';
+  try{
+    const user=$('u').value.trim().toLowerCase(), pass=$('p').value;
+    const U=await (await fetch('users.json?t='+Date.now(),{cache:'no-store'})).json();
+    const h=await sha(U.pepper+'|'+user);
+    const ad=U.admins&&U.admins[h]; const e=ad||U.users[h];
+    if(!e) throw new Error('cred');
+    const base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);
+    const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64d(e.s),iterations:e.i},base,256);
+    const kek=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
+    let raw; try{ raw=await gcmDec(kek,b64d(e.w)); }catch(x){ throw new Error('cred'); }
+    const rb=b64e(raw); window.__AK=rb; ss.set('aula.k',rb); ss.set('aula.u',user);
+    if(ad){ ss.set('aula.ak',b64e(bits)); ss.set('aula.ah',h); $('f').hidden=true; $('choose').hidden=false; $('hello').textContent='Hola, '+user+'. Has entrado como administrador.'; return; }
+    btn.textContent='Abriendo el Aula…';
+    await openApp(rb);
+  }catch(x){
+    btn.disabled=false; btn.textContent='Entrar';
+    err(x.message==='cred'?'Usuario o contraseña incorrectos.':'No se pudo abrir el Aula. Comprueba la conexión y vuelve a intentarlo.');
+  }
+};
+const saved=ss.get('aula.k');
+if(saved){ if(ss.get('aula.ak') && location.hash!=='#aula'){ $('f').hidden=true; $('choose').hidden=false; $('hello').textContent='Hola, '+(ss.get('aula.u')||'')+'. Has entrado como administrador.'; }
+  else openApp(saved).catch(()=>{try{sessionStorage.clear()}catch(e){}}); }
+})();
+</script>
+</body></html>
