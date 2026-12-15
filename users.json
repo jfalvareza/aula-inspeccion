@@ -11,5 +11,12 @@
  "kdf": "PBKDF2-SHA256/AES-GCM-256",
  "pepper": "p98yDZKwo9Wtl/B7QERN8g==",
  "chk": "6LsNPdCCx5yBH06Z3OcNpXpOUt/I6XA5w/bKHtxyWvbl1vs=",
- "users": {}
+ "users": {
+  "0nTCgfPYnuZQJ1MgzkKe5ay6FEkA7Gflua0zk5Gi7ao=": {
+   "s": "Eh6elhSkf1VYf09Yco+3mw==",
+   "i": 600000,
+   "w": "xiG0BMnsUFhcJy4bpRP4eTtZfmMkQg70+MNYjK/Bt3CU5P6ECmTIEM+U6fbB4p9dhsVKO3Wzm7cIx3S/",
+   "m": "7yu481RpNBU84FuI2Vc/e+TPNvdeILTs33yMUuzPL3fQebn+aAFdMdtiT83XEgIsZ6kGjvKjwzl8zrjkaTJE6hElLw3rS1WMp4iVFmv7ysO4wMqpyLfMhW/vRTgecc4="
+  }
+ }
 }
